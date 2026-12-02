@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>슈즈런 DB 퀴즈 생성 기획서</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#172033;--yellow:#FFC531;--paper:#F7F5EF;--white:#fff;--muted:#586174;--line:#DDD8CA;--ysoft:#FFF1C9}
+*{box-sizing:border-box}
+body{margin:0;background:#E9E5D8;color:var(--navy);font-family:'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',system-ui,sans-serif;font-size:16px;line-height:1.65;-webkit-text-size-adjust:100%}
+.pages{max-width:960px;margin:0 auto;padding:20px 14px 40px;display:grid;gap:22px}
+.page{background:var(--paper);border:2px solid var(--navy);border-radius:18px;padding:34px 34px 48px;position:relative;min-height:600px}
+.pn{position:absolute;right:26px;bottom:16px;font-size:13px;font-weight:700;color:var(--muted)}
+.kicker{display:inline-block;background:var(--navy);color:#fff;font-weight:700;font-size:13px;padding:2px 12px;border-radius:999px;margin-bottom:10px}
+h1{font-size:40px;line-height:1.2;letter-spacing:-1px;margin:6px 0 12px;font-weight:900}
+h1 mark{background:var(--yellow);padding:0 8px;border-radius:8px}
+h2{font-size:27px;line-height:1.3;margin:0 0 6px;font-weight:900;letter-spacing:-.4px}
+h3{font-size:18px;margin:0 0 4px;font-weight:900}
+p{margin:0 0 10px}
+.lead{font-size:18px;color:var(--muted);margin-bottom:20px}
+.muted{color:var(--muted)}
+code{font-family:Consolas,monospace;font-size:.88em;background:var(--ysoft);border-radius:5px;padding:1px 6px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.box{background:var(--white);border:2px solid var(--navy);border-radius:14px;padding:14px 16px}
+.box.y{background:var(--yellow)}
+.box.n{background:var(--navy);color:#fff}
+.stat{font-size:38px;font-weight:900;line-height:1.1;letter-spacing:-1px}
+.stat small{font-size:15px;font-weight:700;letter-spacing:0;margin-left:4px}
+table{width:100%;border-collapse:collapse;background:var(--white);border:2px solid var(--navy);border-radius:12px;overflow:hidden;font-size:15px}
+th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--navy);color:#fff;font-weight:700;font-size:14px}
+tr:last-child td{border-bottom:0}
+td.c,th.c{text-align:center;white-space:nowrap}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:6px 0 14px}
+.flow div{flex:1 1 120px;background:var(--white);border:2px solid var(--navy);border-radius:12px;padding:10px 12px;font-size:14px;font-weight:500;position:relative}
+.flow div b{display:block;font-size:15px}
+.flow div:not(:last-child)::after{content:"→";position:absolute;right:-17px;top:50%;transform:translateY(-50%);font-weight:900;z-index:2;background:var(--paper);padding:0 1px}
+.sole{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.legend{display:flex;gap:6px;align-items:center;font-size:14px;font-weight:700}
+.legend i{display:inline-block;width:26px;height:26px;border:2px solid var(--navy);border-radius:6px}
+ul{margin:6px 0 10px;padding-left:20px}
+li{margin:3px 0}
+.foot{margin-top:18px;font-size:13px;color:var(--muted)}
+.tag{display:inline-block;background:var(--yellow);border:2px solid var(--navy);border-radius:999px;padding:0 10px;font-size:13px;font-weight:700;margin:2px 4px 2px 0}
+@media (max-width:720px){
+  .page{padding:24px 18px 34px}
+  h1{font-size:30px}h2{font-size:23px}
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .g4.keep2{grid-template-columns:1fr 1fr}
+  .flow div:not(:last-child)::after{display:none}
+  table{font-size:14px}
+  th,td{padding:8px 8px}
+}
+@media print{
+  body{background:#fff}.pages{padding:0;gap:0}
+  .page{page-break-after:always;border-radius:0;min-height:0}
+}
+</style>
+</head>
+<body>
+<main class="pages">
+
+<!-- 1 -->
+<section class="page" aria-labelledby="p1">
+  <span class="kicker">퀴즈 생성 기획서 · 1 / 5</span>
+  <h1 id="p1">슈즈런 DB 퀴즈<br><mark>내 모델링 마모도는?</mark></h1>
+  <p class="lead">우리 팀이 직접 만든 데이터베이스로, 데이터 모델링 개념을 10문제로 배우는 퀴즈입니다.</p>
+
+  <div class="grid g3" style="margin-bottom:16px">
+    <div class="box y"><h3>대상</h3><p style="margin:0">데이터베이스·ERD를 배우는 수강생 (우리 팀 포함)</p></div>
+    <div class="box y"><h3>분량</h3><p style="margin:0">10문항 · 약 5분<br>객관식 7 · O/X 2 · 짝 맞추기 1</p></div>
+    <div class="box y"><h3>소재</h3><p style="margin:0">슈즈런 실제 DB<br>테이블 16개 · 관계 25개</p></div>
+  </div>
+
+  <div class="box">
+    <h3>한 줄 요약</h3>
+    <p style="margin:0;font-size:18px"><b>"몇 문제 맞혔나"가 아니라 "내 신발 밑창이 몇 단계 닳았나"로 결과를 보여 주는, 우리 프로젝트 전용 데이터 모델링 퀴즈.</b></p>
+  </div>
+
+  <div class="grid g2" style="margin-top:14px">
+    <div class="box"><h3>왜 만드나</h3><p style="margin:0">교과서 예시(학생·수강 신청)는 외우기 쉽지만 설계 이유가 남지 않습니다. 실제로 선택하고 구현한 DB로 물으면 "왜 이렇게 설계했나"까지 함께 배웁니다.</p></div>
+    <div class="box"><h3>만든 사람</h3><p style="margin:0">고나영 (팀 포스런) · AI서비스와 DB<br><span class="muted">팀 프로젝트: 슈즈런(러닝화 기록 서비스)</span></p></div>
+  </div>
+  <p class="foot">데이터는 시연용 가상 값이며 실제 기업·매장과 무관합니다.</p>
+  <span class="pn">1 / 5</span>
+</section>
+
+<!-- 2 -->
+<section class="page" aria-labelledby="p2">
+  <span class="kicker">퀴즈 생성 기획서 · 2 / 5</span>
+  <h2 id="p2">소재 분석: 프로젝트 DB에서 무엇을 낼 수 있을까</h2>
+  <p class="lead">DB 명세 파일(테이블·컬럼·관계·요구사항·모델링 포인트 시트)을 읽고 퀴즈 소재를 골랐습니다.</p>
+
+  <div class="grid g4 keep2" style="margin-bottom:16px">
+    <div class="box"><div class="stat">16<small>테이블</small></div></div>
+    <div class="box"><div class="stat">25<small>관계</small></div></div>
+    <div class="box"><div class="stat">22<small>요구사항</small></div><span class="muted" style="font-size:13px">기능 15 · 비기능 7</span></div>
+    <div class="box y"><div class="stat">9<small>모델링 포인트</small></div></div>
+  </div>
+
+  <h3>테이블은 이렇게 묶입니다</h3>
+  <table style="margin-bottom:16px">
+    <tr><th>묶음</th><th class="c">개수</th><th>테이블</th></tr>
+    <tr><td>기준 데이터</td><td class="c">3</td><td><code>sr2_shoes</code> <code>sr2_stores</code> <code>sr2_agg</code></td></tr>
+    <tr><td>사용자</td><td class="c">1</td><td><code>sr2_profiles</code></td></tr>
+    <tr><td>나만 보는 기록</td><td class="c">6</td><td>runs · analyses · checkins · retirements · consult_reports · share</td></tr>
+    <tr><td>모두가 보는 기록</td><td class="c">6</td><td>shoe_reviews · store_reviews · posts · comments · likes · reports</td></tr>
+  </table>
+
+  <h3>9개 모델링 포인트와 문항 연결</h3>
+  <p>
+    <span class="tag">M:N 해소 → 1번</span><span class="tag">식별 관계 → 2·10번</span><span class="tag">자기 참조 → 3번</span><span class="tag">다형 참조 → 4번</span><span class="tag">반정규화 → 5번</span><span class="tag">CHECK 제약 → 6번</span><span class="tag">배열 속성 → 7번</span><span class="tag">선택적 참여 → 8·10번</span><span class="tag">RLS → 9번</span>
+  </p>
+  <p class="muted" style="font-size:14px">9개 포인트를 모두 한 번 이상 묻고, 2·8번 포인트는 10번(관계 읽기)에서 한 번 더 확인합니다.</p>
+  <span class="pn">2 / 5</span>
+</section>
+
+<!-- 3 -->
+<section class="page" aria-labelledby="p3">
+  <span class="kicker">퀴즈 생성 기획서 · 3 / 5</span>
+  <h2 id="p3">재미 설계: 결과를 "마모도"로 보여 줍니다</h2>
+  <p class="lead">같은 주제의 퀴즈와 가장 크게 다른 부분입니다. 프로젝트의 핵심 개념인 밑창 5구역 0~4단계를 게임 규칙으로 가져왔습니다.</p>
+
+  <div class="grid g2">
+    <div class="box y">
+      <h3>게임 규칙 3가지</h3>
+      <ul>
+        <li><b>한 문제 = 1 km.</b> 10문제를 풀면 10 km 완주</li>
+        <li><b>틀리면 밑창 한 구역이 한 단계 닳음.</b> 0~4단계, 퍼센트 없음</li>
+        <li><b>결과는 신발 상태 이름</b>으로 표시 (새 신발 → 교체를 고민할 때)</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>밑창은 이렇게 표시됩니다</h3>
+      <div class="sole">
+        <svg viewBox="0 0 300 760" width="54" height="137" role="img" aria-label="밑창 5구역 예시 단계 1, 2, 0, 2, 3">
+          <defs><clipPath id="c"><path d="M150 10 C70 10 20 70 20 170 C20 260 60 320 70 400 C78 470 60 540 60 620 C60 710 100 750 150 750 C200 750 240 710 240 620 C240 540 215 480 225 400 C235 320 280 260 280 170 C280 70 230 10 150 10 Z"/></clipPath></defs>
+          <g clip-path="url(#c)">
+            <rect x="0" y="0" width="150" height="290" fill="#172033" fill-opacity=".28"/><rect x="150" y="0" width="150" height="290" fill="#172033" fill-opacity=".5"/>
+            <rect x="0" y="290" width="300" height="160" fill="#172033" fill-opacity=".07"/>
+            <rect x="0" y="450" width="150" height="310" fill="#172033" fill-opacity=".5"/><rect x="150" y="450" width="150" height="310" fill="#172033" fill-opacity=".75"/>
+            <path d="M150 0V290M150 450V760M0 290H300M0 450H300" stroke="#fff" stroke-width="8"/>
+          </g>
+          <path d="M150 10 C70 10 20 70 20 170 C20 260 60 320 70 400 C78 470 60 540 60 620 C60 710 100 750 150 750 C200 750 240 710 240 620 C240 540 215 480 225 400 C235 320 280 260 280 170 C280 70 230 10 150 10 Z" fill="none" stroke="#172033" stroke-width="9"/>
+        </svg>
+        <div class="legend"><span>0</span><i style="background:rgba(23,32,51,.07)"></i><i style="background:rgba(23,32,51,.28)"></i><i style="background:rgba(23,32,51,.5)"></i><i style="background:rgba(23,32,51,.75)"></i><i style="background:rgba(23,32,51,.95)"></i><span>4</span></div>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:18px">진행 흐름</h3>
+  <div class="flow">
+    <div><b>① 출발</b>규칙 안내</div>
+    <div><b>② 문제</b>1 km씩</div>
+    <div><b>③ 즉시 해설</b>정답·근거 표시</div>
+    <div><b>④ 마모 갱신</b>틀리면 +1단계</div>
+    <div><b>⑤ 결과 카드</b>신발 상태 이름</div>
+  </div>
+
+  <h3>일반 모델링 퀴즈와 무엇이 다른가</h3>
+  <table>
+    <tr><th></th><th>일반 퀴즈</th><th>슈즈런 DB 퀴즈</th></tr>
+    <tr><td><b>소재</b></td><td>교과서 예시 도메인</td><td>우리 팀의 실제 DB 16개 테이블</td></tr>
+    <tr><td><b>결과</b></td><td>점수(점)</td><td>밑창 5구역 마모 단계와 신발 상태 이름</td></tr>
+    <tr><td><b>유형</b></td><td>객관식 위주</td><td>객관식 · O/X · 관계 짝 맞추기</td></tr>
+  </table>
+  <span class="pn">3 / 5</span>
+</section>
+
+<!-- 4 -->
+<section class="page" aria-labelledby="p4">
+  <span class="kicker">퀴즈 생성 기획서 · 4 / 5</span>
+  <h2 id="p4">도움 설계: 풀고 나면 설계가 이해되도록</h2>
+  <p class="lead">재미만 있고 남는 것이 없는 퀴즈가 되지 않도록, 학습 장치를 네 가지 넣었습니다.</p>
+
+  <div class="grid g2">
+    <div class="box"><h3>① 근거가 붙는 해설</h3><p style="margin:0">모든 해설에 실제 테이블·컬럼 이름과 명세 시트의 근거 문장을 붙였습니다. 예: <code>sr2_likes</code>의 (post_id, user_id) 복합 PK.</p></div>
+    <div class="box"><h3>② 흔한 오해를 오답으로</h3><p style="margin:0">오답은 "정규화를 몰라서 생긴 실수", "배열은 항상 원자값"처럼 실제로 헷갈리기 쉬운 생각으로 만들었습니다.</p></div>
+    <div class="box"><h3>③ 다시 볼 개념 모아 주기</h3><p style="margin:0">끝나면 틀린 문제를 개념 이름별로 모아 해설을 한 번에 다시 보여 줍니다.</p></div>
+    <div class="box"><h3>④ 틀린 문제만 다시 풀기</h3><p style="margin:0">복습에서는 밑창이 더 닳지 않아 부담 없이 반복할 수 있습니다.</p></div>
+  </div>
+
+  <h3 style="margin-top:18px">난이도 순서</h3>
+  <table>
+    <tr><th class="c">구간</th><th>목표</th><th>문항</th></tr>
+    <tr><td class="c">1~4번</td><td>용어를 알아보기 (M:N, 식별, 자기 참조, 다형 참조)</td><td>객관식</td></tr>
+    <tr><td class="c">5~9번</td><td>설계 이유를 해석하기 (반정규화, CHECK, 배열, NULL 허용, RLS)</td><td>객관식 · O/X</td></tr>
+    <tr><td class="c">10번</td><td>관계와 구조를 종합하기 (4개 관계의 종류 읽기)</td><td>짝 맞추기</td></tr>
+  </table>
+
+  <p class="foot">기대 효과: 팀원은 자기 프로젝트 DB를 다시 점검하고, 다른 수강생은 슈즈런 DB를 "읽는 법"을 익힐 수 있습니다.</p>
+  <span class="pn">4 / 5</span>
+</section>
+
+<!-- 5 -->
+<section class="page" aria-labelledby="p5">
+  <span class="kicker">퀴즈 생성 기획서 · 5 / 5</span>
+  <h2 id="p5">문항 구성과 제작·검증 계획</h2>
+
+  <table>
+    <tr><th class="c">번호</th><th>개념</th><th>유형</th><th>근거 테이블</th></tr>
+    <tr><td class="c">1</td><td>M:N 관계 해소</td><td>객관식</td><td><code>sr2_likes</code></td></tr>
+    <tr><td class="c">2</td><td>식별 관계</td><td>객관식</td><td><code>sr2_profiles</code></td></tr>
+    <tr><td class="c">3</td><td>자기 참조(재귀)</td><td>객관식</td><td><code>sr2_shoe_reviews</code></td></tr>
+    <tr><td class="c">4</td><td>다형 참조</td><td>객관식</td><td><code>sr2_reports</code></td></tr>
+    <tr><td class="c">5</td><td>의도적 반정규화</td><td>객관식</td><td><code>sr2_posts</code></td></tr>
+    <tr><td class="c">6</td><td>도메인 제약 (CHECK)</td><td>O/X</td><td><code>sr2_shoe_reviews</code></td></tr>
+    <tr><td class="c">7</td><td>배열 속성 · 제1정규형</td><td>객관식</td><td><code>sr2_analyses</code></td></tr>
+    <tr><td class="c">8</td><td>선택적 참여 (NULL 허용 FK)</td><td>O/X</td><td><code>sr2_runs</code></td></tr>
+    <tr><td class="c">9</td><td>행 단위 보안 (RLS)</td><td>객관식</td><td>16개 테이블 전체</td></tr>
+    <tr><td class="c">10</td><td>관계의 종류 읽기</td><td>짝 맞추기</td><td>runs · agg · store_reviews · profiles</td></tr>
+  </table>
+
+  <div class="grid g2" style="margin-top:16px">
+    <div class="box">
+      <h3>AI 활용과 검증</h3>
+      <p style="margin:0">문항 초안과 HTML 구현은 AI(Claude)와 함께 만들었습니다. 정답과 해설은 DB 명세 파일의 관계·모델링 포인트·요구사항 시트와 하나씩 대조해 확인했고, 명세에 없는 내용은 해설에 넣지 않았습니다.</p>
+    </div>
+    <div class="box">
+      <h3>한계와 다음 단계</h3>
+      <p style="margin:0">10문항으로 범위가 작고, 다른 수강생에게 시범 적용하는 것은 아직 하지 않았습니다. 시범 후 정답률이 낮은 문항을 고칠 계획입니다.</p>
+    </div>
+  </div>
+
+  <div class="box n" style="margin-top:14px">
+    <h3>제출 방식</h3>
+    <p style="margin:0">퀴즈와 이 기획서를 HTML로 만들어 Vercel에 배포하고, 개인 노션 페이지에 임베드해서 링크를 제출합니다.</p>
+  </div>
+  <span class="pn">5 / 5</span>
+</section>
+
+</main>
+</body>
+</html>

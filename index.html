@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>슈즈런 DB 퀴즈 · 내 모델링 마모도는?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#172033; --yellow:#FFC531; --paper:#F7F5EF; --white:#FFFFFF;
+  --muted:#586174; --line:#DDD8CA; --yellow-soft:#FFF1C9;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--navy);font-family:'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',system-ui,sans-serif;font-size:17px;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:20px 18px 56px}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+[hidden]{display:none!important}
+
+/* 상단 바 */
+.top{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.brand{font-weight:900;font-size:19px;letter-spacing:-.3px;white-space:nowrap}
+.brand span{background:var(--yellow);padding:1px 8px;border-radius:6px;margin-left:4px}
+.track{flex:1;height:14px;background:var(--white);border:2px solid var(--navy);border-radius:999px;overflow:hidden}
+.track i{display:block;height:100%;width:0;background:var(--navy);transition:width .4s}
+.km{font-weight:700;font-size:15px;min-width:72px;text-align:right;white-space:nowrap}
+.sole-box{display:flex;align-items:center;gap:8px}
+.sole-box svg{display:block}
+
+/* 카드 */
+.card{background:var(--white);border:2px solid var(--navy);border-radius:20px;padding:26px 24px}
+h1{font-size:34px;line-height:1.25;margin:10px 0 12px;letter-spacing:-.8px;font-weight:900}
+h1 mark{background:var(--yellow);padding:0 8px;border-radius:8px}
+h2{font-size:22px;margin:0 0 8px;font-weight:900}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+.chip{display:inline-block;font-size:14px;font-weight:700;padding:2px 12px;border-radius:999px;border:2px solid var(--navy);background:var(--white)}
+.chip.fill{background:var(--navy);color:var(--white)}
+.chip.y{background:var(--yellow)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;border-radius:14px;border:2px solid var(--navy);background:var(--yellow);font-weight:900;font-size:18px;cursor:pointer}
+.btn:hover{background:#FFD25C}
+.btn.ghost{background:var(--white)}
+.btn.ghost:hover{background:var(--yellow-soft)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+.rules{list-style:none;padding:0;margin:18px 0 22px;display:grid;gap:10px}
+.rules li{display:flex;gap:12px;align-items:flex-start;background:var(--paper);border-radius:12px;padding:12px 14px}
+.rules b.n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--navy);color:var(--white);display:grid;place-items:center;font-size:14px}
+
+/* 문제 */
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.qtext{font-size:20px;font-weight:700;line-height:1.55;margin:0 0 18px}
+.qtext code,.exp code,.res code{font-family:'SFMono-Regular',Consolas,monospace;font-size:.88em;background:var(--yellow-soft);border-radius:6px;padding:1px 6px;word-break:break-all}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:var(--white);border:2px solid var(--navy);border-radius:14px;padding:12px 14px;cursor:pointer;line-height:1.5}
+.opt:hover:not(:disabled){background:var(--yellow-soft)}
+.opt .l{flex:none;width:28px;height:28px;border-radius:8px;background:var(--navy);color:var(--white);display:grid;place-items:center;font-weight:900;font-size:14px}
+.opt.ox{justify-content:center;font-weight:900;font-size:20px;align-items:center}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--yellow);box-shadow:0 0 0 3px var(--navy) inset}
+.opt.right .l{background:var(--navy)}
+.opt.wrong{border-style:dashed;background:var(--paper);opacity:.85}
+.opt .mark{margin-left:auto;font-weight:900;white-space:nowrap}
+
+.match{display:grid;gap:10px;margin-bottom:14px}
+.match label{display:grid;gap:6px;background:var(--paper);border-radius:12px;padding:12px 14px;font-weight:500}
+.match label b{font-weight:700}
+.match select{width:100%;min-height:46px;border:2px solid var(--navy);border-radius:10px;background:var(--white);padding:6px 10px;font-size:16px}
+.match .st{font-weight:900;font-size:15px}
+
+/* 해설 */
+.exp{margin-top:18px;border:2px solid var(--navy);border-radius:16px;overflow:hidden}
+.exp .bar{padding:10px 16px;font-weight:900;background:var(--yellow)}
+.exp.bad .bar{background:var(--navy);color:var(--white)}
+.exp .body{padding:14px 16px;background:var(--white)}
+.exp .ev{margin:10px 0 0;padding:10px 12px;background:var(--paper);border-radius:10px;font-size:15px;color:var(--muted)}
+.exp .ev b{color:var(--navy)}
+.next{margin-top:16px;display:flex;justify-content:flex-end}
+
+/* 결과 */
+.big{font-size:56px;font-weight:900;line-height:1.1;letter-spacing:-1.5px}
+.grade{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin:6px 0 18px}
+.tags{display:grid;gap:8px;margin:14px 0 20px}
+.tags div{display:flex;gap:10px;align-items:center;padding:8px 12px;background:var(--paper);border-radius:10px;font-size:15px}
+.tags .ok{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:14px;background:var(--yellow);border:2px solid var(--navy)}
+.tags .no{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:14px;background:var(--navy);color:var(--white)}
+.review{display:grid;gap:12px;margin:12px 0 20px}
+.review .it{border:2px solid var(--navy);border-radius:14px;padding:14px 16px;background:var(--white)}
+.review .it h3{margin:0 0 6px;font-size:17px}
+.foot{margin-top:26px;font-size:13px;color:var(--muted)}
+
+@media (max-width:520px){
+  body{font-size:16px}
+  h1{font-size:28px}
+  .card{padding:20px 16px}
+  .qtext{font-size:18px}
+  .km{min-width:0}
+  .big{font-size:44px}
+}
+@media (prefers-reduced-motion:reduce){.track i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="top">
+  <div class="brand">ShoesRun<span>DB 퀴즈</span></div>
+  <div class="track" role="progressbar" aria-label="진행도" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="track"><i id="bar"></i></div>
+  <div class="km" id="km">0 / 10 km</div>
+  <div class="sole-box" title="틀린 만큼 밑창이 닳습니다">
+    <svg id="sole" viewBox="0 0 300 760" width="26" height="66" role="img" aria-label="밑창 마모 합계 0단계"></svg>
+  </div>
+</div>
+
+<!-- 시작 -->
+<section class="card" id="intro">
+  <span class="chip y">팀 포스런 · AI서비스와 DB</span>
+  <h1>내 데이터 모델링,<br><mark>몇 단계</mark> 닳았을까요?</h1>
+  <p class="muted">슈즈런 프로젝트의 실제 DB(테이블 16개, 관계 25개)로 만든 10문항 퀴즈입니다. 5분 정도 걸립니다.</p>
+  <ul class="rules">
+    <li><b class="n">1</b><span><b>한 문제가 1 km입니다.</b> 10문제를 모두 풀면 10 km 완주입니다.</span></li>
+    <li><b class="n">2</b><span><b>틀리면 밑창이 한 단계 닳습니다.</b> 오른쪽 위 밑창 5구역이 0~4단계로 변합니다. 퍼센트가 아니라 단계로 봅니다.</span></li>
+    <li><b class="n">3</b><span><b>풀 때마다 해설이 나옵니다.</b> 슈즈런 DB의 어떤 테이블·컬럼이 근거인지 함께 보여 드립니다.</span></li>
+    <li><b class="n">4</b><span><b>끝나면 다시 볼 개념을 알려 드립니다.</b> 틀린 문제만 다시 풀 수도 있습니다.</span></li>
+  </ul>
+  <button class="btn" id="start">출발하기</button>
+  <p class="foot">화면 속 데이터는 시연용 예시이며 특정 기업·매장과 무관합니다. 점수는 저장되지 않습니다.</p>
+</section>
+
+<!-- 문제 -->
+<section class="card" id="quiz" hidden aria-live="polite">
+  <div class="qhead">
+    <span class="chip fill" id="qno">1 km</span>
+    <span class="chip y" id="qtag">개념</span>
+  </div>
+  <p class="qtext" id="qtext"></p>
+  <div id="qbody"></div>
+  <div id="exp" hidden></div>
+  <div class="next" id="nextRow" hidden><button class="btn" id="next">다음 km</button></div>
+</section>
+
+<!-- 결과 -->
+<section class="card res" id="result" hidden>
+  <span class="chip y" id="resMode">완주</span>
+  <div class="grade">
+    <div class="big" id="resBig"></div>
+    <svg id="resSole" viewBox="0 0 300 760" width="64" height="162" role="img" aria-label=""></svg>
+  </div>
+  <h2 id="resTitle"></h2>
+  <p id="resDesc" class="muted"></p>
+  <h2 style="margin-top:22px">문제별 결과</h2>
+  <div class="tags" id="resTags"></div>
+  <div id="resReviewWrap" hidden>
+    <h2>다시 볼 개념</h2>
+    <div class="review" id="resReview"></div>
+  </div>
+  <div class="row">
+    <button class="btn" id="retryWrong" hidden>틀린 문제만 다시 풀기</button>
+    <button class="btn ghost" id="again">처음부터 다시</button>
+  </div>
+  <p class="foot">슈즈런 DB 명세(테이블 16개 · 관계 25개 · 요구사항 22개)를 바탕으로 만들었습니다. 해설은 모두 명세의 관계·모델링 포인트 시트와 대조했습니다.</p>
+</section>
+
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- 문항 ---------- */
+var Q = [
+ { tag:'M:N 관계 해소', type:'mc',
+   q:'회원과 커뮤니티 글은 <b>다대다(M:N)</b> 관계입니다. <code>sr2_likes</code>(공감) 테이블은 이 관계를 어떻게 풀었을까요?',
+   opts:[
+    {t:'<code>(post_id, user_id)</code>를 복합 PK로 가진 연결 테이블로 만들어, 1:N 두 개로 풀었습니다.',ok:true},
+    {t:'<code>sr2_posts</code>에 공감한 사람의 id를 배열 컬럼으로 모아 두었습니다.',ok:false},
+    {t:'회원 테이블에 공감한 글 번호를 한 칸씩 계속 추가했습니다.',ok:false},
+    {t:'회원과 글 테이블을 하나로 합쳤습니다.',ok:false}],
+   why:'M:N은 그대로 둘 수 없어서 연결 테이블이 둘 사이에 들어갑니다. 복합 PK 덕분에 한 사람이 같은 글에 한 번만 공감할 수 있습니다.',
+   ev:'<b>근거</b> sr2_likes: (post_id, user_id) 복합 PK · 식별 관계 · "posts와의 M:N을 풀어 주는 연결 테이블"' },
+
+ { tag:'식별 관계', type:'mc',
+   q:'<code>sr2_profiles.user_id</code>는 그 테이블의 <b>PK</b>이면서 <code>auth.users.id</code>를 가리키는 <b>FK</b>이기도 합니다. 이런 관계를 무엇이라고 할까요?',
+   opts:[
+    {t:'식별 관계',ok:true},
+    {t:'비식별 관계',ok:false},
+    {t:'자기 참조(재귀) 관계',ok:false},
+    {t:'다형 참조',ok:false}],
+   why:'부모의 키가 자식의 PK 안에 들어가면 식별 관계입니다. 슈즈런에서는 회원 1명당 프로필 1행이 정해집니다. 같은 모양이 sr2_share(회원), sr2_agg(신발)에도 있습니다.',
+   ev:'<b>근거</b> 관계 시트: auth.users → sr2_profiles 1:1 식별 · "user_id가 PK이자 FK"' },
+
+ { tag:'자기 참조(재귀)', type:'mc',
+   q:'<code>sr2_shoe_reviews.parent_id</code>는 <b>같은 테이블의 id</b>를 가리킵니다. 원본 후기 1개에 이어 쓰기 후기를 연결하는 이 구조는 무엇일까요?',
+   opts:[
+    {t:'자기 참조(재귀) 관계',ok:true},
+    {t:'M:N 관계',ok:false},
+    {t:'1:1 식별 관계',ok:false},
+    {t:'반정규화',ok:false}],
+   why:'한 테이블이 자기 자신의 행을 부모로 삼는 구조입니다. parent_id가 비어 있으면 원본 후기, 값이 있으면 이어 쓰기입니다. sr2_store_reviews도 같은 방식입니다.',
+   ev:'<b>근거</b> 관계 시트: sr2_shoe_reviews → sr2_shoe_reviews 1:N (자기 참조) · 자식 쪽 FK 선택' },
+
+ { tag:'다형 참조', type:'mc',
+   q:'<code>sr2_reports</code>(신고)는 <code>target</code>(shoe·store·post)과 <code>target_id</code>로 여러 테이블의 행을 가리킵니다. 이 컬럼에 FK 제약을 걸 수 없는 이유로 알맞은 것은 무엇일까요?',
+   opts:[
+    {t:'FK 하나는 부모 테이블 하나만 가리킬 수 있어서, 무결성을 규칙으로 따로 관리해야 합니다.',ok:true},
+    {t:'<code>target_id</code>가 text 자료형이라서입니다.',ok:false},
+    {t:'신고 기록은 한 번 쓰면 수정할 수 없어서입니다.',ok:false},
+    {t:'<code>sr2_reports</code>에 PK가 없어서입니다.',ok:false}],
+   why:'대상이 신발·매장·글 중 어느 것이든 되기 때문에 부모가 하나로 정해지지 않습니다. 이런 다형 참조는 편리한 대신 DB가 무결성을 대신 지켜 주지 못합니다.',
+   ev:'<b>근거</b> 모델링 포인트: "FK 제약을 걸 수 없어 무결성은 규칙으로 관리"' },
+
+ { tag:'의도적 반정규화', type:'mc',
+   q:'<code>sr2_posts</code>에는 다른 테이블에서 계산할 수 있는 <code>nick</code>, <code>likes</code>, <code>km</code>이 저장되어 있습니다. 이렇게 한 이유는 무엇일까요?',
+   opts:[
+    {t:'조회를 빠르게 하려고 일부러 저장한 반정규화이며, 값은 트리거가 채워 고정합니다.',ok:true},
+    {t:'정규화를 몰라서 생긴 설계 실수입니다.',ok:false},
+    {t:'사용자가 직접 입력해야 하는 값이어서입니다.',ok:false},
+    {t:'FK 제약을 걸기 위해서입니다.',ok:false}],
+   why:'계산해서 얻을 수 있는 값을 미리 저장하면 읽기가 빨라집니다. 대신 값이 어긋나지 않도록, 쓰는 순간 DB(BEFORE INSERT 트리거)가 채우게 했습니다.',
+   ev:'<b>근거</b> 모델링 포인트: "쓰는 순간 DB(트리거)가 채워 고정하고, 조회를 빠르게 함" · NFR-02 데이터 무결성' },
+
+ { tag:'도메인 제약 (CHECK)', type:'ox',
+   q:'<code>sr2_shoe_reviews.stars</code>가 1~5점 사이인지 검사하는 일은, 화면(앱) 코드에서만 막아도 충분합니다.',
+   ans:false,
+   why:'틀린 설명입니다. 화면을 거치지 않고 DB에 직접 요청이 들어올 수도 있기 때문에, 슈즈런은 별점·글자 수·카테고리 목록 검사를 DB의 CHECK 제약에 맡겼습니다.',
+   ev:'<b>근거</b> NFR-03 입력 검증 · 모델링 포인트 "도메인 제약(CHECK): 별점 1~5, 불편 부위·카테고리 목록, 글자 수 범위를 DB가 검사"' },
+
+ { tag:'배열 속성 · 제1정규형', type:'mc',
+   q:'<code>sr2_analyses.levels</code>는 밑창 5구역 마모 단계를 <code>int[]</code> 한 칸에 저장합니다. 정규화 관점에서 가장 알맞은 설명은 무엇일까요?',
+   opts:[
+    {t:'한 칸에 값이 여러 개 들어 있어, 제1정규형(원자값) 관점에서 논의할 거리가 됩니다.',ok:true},
+    {t:'제3정규형 위반이 확정되어 반드시 고쳐야 합니다.',ok:false},
+    {t:'배열은 항상 원자값이므로 논의할 것이 전혀 없습니다.',ok:false},
+    {t:'FK가 부족해서 생긴 문제입니다.',ok:false}],
+   why:'5구역을 한 번에 읽고 쓰는 일이 많아 배열로 단순하게 두었지만, 구역별로 따로 조회·갱신하려면 행으로 나누는 설계도 가능합니다. 편의와 정규화 사이의 선택입니다.',
+   ev:'<b>근거</b> 모델링 포인트 "배열 속성": sr2_analyses.levels, sr2_agg.zones — "제1정규형(원자값) 관점에서 논의할 거리"' },
+
+ { tag:'선택적 참여 (NULL 허용 FK)', type:'ox',
+   q:'<code>sr2_runs.user_id</code>가 비어 있는 행을 넣으면, 입력 오류로 거부됩니다.',
+   ans:false,
+   why:'틀린 설명입니다. runs의 user_id FK는 NULL을 허용합니다(선택). 비어 있으면 시연용 공용 데이터로 쓰이는 행입니다. 반면 sr2_analyses.user_id는 NOT NULL이라 반드시 회원이 있어야 합니다.',
+   ev:'<b>근거</b> 관계 시트: auth.users → sr2_runs 1:N · 자식 쪽 FK 선택 · "user_id가 비어 있으면 시연용 공용 데이터"' },
+
+ { tag:'행 단위 보안 (RLS)', type:'mc',
+   q:'슈즈런은 16개 테이블 전부에 RLS를 켰습니다. RLS가 하는 일로 알맞은 것은 무엇일까요?',
+   opts:[
+    {t:'행 단위로 접근을 통제합니다. 개인 기록은 본인만 읽고, 공개 기록도 쓰기는 본인 이름으로만 할 수 있습니다.',ok:true},
+    {t:'컬럼 값을 모두 암호화해서 저장합니다.',ok:false},
+    {t:'자주 쓰는 컬럼에 인덱스를 자동으로 만들어 줍니다.',ok:false},
+    {t:'하루에 한 번 데이터를 백업합니다.',ok:false}],
+   why:'RLS(Row Level Security)는 "어떤 행을 누가 읽고 쓸 수 있는가"를 DB 안에서 정하는 규칙입니다. 화면을 우회해도 같은 규칙이 적용됩니다.',
+   ev:'<b>근거</b> NFR-01 접근 통제 · 모델링 포인트 "보안 규칙(RLS): 16개 테이블 전부"' },
+
+ { tag:'관계의 종류 읽기', type:'match',
+   q:'각 부모–자식 관계에 알맞은 설명을 골라 보세요.',
+   rows:[
+    {label:'<code>auth.users</code> → <code>sr2_runs</code>', a:'a'},
+    {label:'<code>sr2_shoes</code> → <code>sr2_agg</code>', a:'b'},
+    {label:'<code>sr2_stores</code> → <code>sr2_store_reviews</code>', a:'c'},
+    {label:'<code>auth.users</code> → <code>sr2_profiles</code>', a:'d'}],
+   choices:[
+    {k:'a',t:'1:N · 선택 (비어 있으면 시연용 공용 데이터)'},
+    {k:'b',t:'1:0..1 · 식별 (shoe_k가 PK이자 FK)'},
+    {k:'c',t:'1:N · 필수 (FK가 NOT NULL)'},
+    {k:'d',t:'1:1 · 식별 (탈퇴 시 함께 삭제)'}],
+   why:'runs는 user_id가 비어도 되어 "선택", store_reviews는 매장 없이 쓸 수 없어 "필수"입니다. agg와 profiles는 부모의 키를 그대로 PK로 쓰는 식별 관계입니다. agg는 신발 1종당 집계 행이 최대 1개라서 1:0..1입니다.',
+   ev:'<b>근거</b> 관계 시트 25개 중 4개' }
+];
+
+var TOTAL = Q.length;
+
+/* ---------- 상태 ---------- */
+var order = [], pos = 0, wrongSet = [], levels = [0,0,0,0,0], wrongCount = 0;
+var results = [];      // {i, ok}
+var retryMode = false, locked = false;
+
+var $ = function(id){return document.getElementById(id)};
+var el = {
+  intro:$('intro'), quiz:$('quiz'), result:$('result'),
+  bar:$('bar'), km:$('km'), track:$('track'),
+  qno:$('qno'), qtag:$('qtag'), qtext:$('qtext'), qbody:$('qbody'),
+  exp:$('exp'), nextRow:$('nextRow'), next:$('next')
+};
+
+/* ---------- 밑창 ---------- */
+var SOLE = 'M150 10 C70 10 20 70 20 170 C20 260 60 320 70 400 C78 470 60 540 60 620 C60 710 100 750 150 750 C200 750 240 710 240 620 C240 540 215 480 225 400 C235 320 280 260 280 170 C280 70 230 10 150 10 Z';
+var OP = [0.07,0.28,0.5,0.75,0.95];
+function soleSVG(lv, withNums){
+  var z = [
+    {x:0,y:0,w:150,h:290,cx:88,cy:180},
+    {x:150,y:0,w:150,h:290,cx:212,cy:180},
+    {x:0,y:290,w:300,h:160,cx:150,cy:392},
+    {x:0,y:450,w:150,h:310,cx:104,cy:620},
+    {x:150,y:450,w:150,h:310,cx:200,cy:620}];
+  var s = '<defs><clipPath id="sc'+(withNums?'b':'a')+'"><path d="'+SOLE+'"/></clipPath></defs><g clip-path="url(#sc'+(withNums?'b':'a')+')">';
+  z.forEach(function(r,i){
+    s += '<rect x="'+r.x+'" y="'+r.y+'" width="'+r.w+'" height="'+r.h+'" fill="#172033" fill-opacity="'+OP[lv[i]]+'"/>';
+  });
+  s += '<line x1="150" y1="0" x2="150" y2="290" stroke="#fff" stroke-width="8"/><line x1="150" y1="450" x2="150" y2="760" stroke="#fff" stroke-width="8"/><line x1="0" y1="290" x2="300" y2="290" stroke="#fff" stroke-width="8"/><line x1="0" y1="450" x2="300" y2="450" stroke="#fff" stroke-width="8"/></g>';
+  if(withNums){
+    z.forEach(function(r,i){
+      s += '<text x="'+r.cx+'" y="'+(r.cy+22)+'" text-anchor="middle" font-size="64" font-weight="900" font-family="Noto Sans KR,sans-serif" fill="'+(lv[i]>=2?'#fff':'#172033')+'">'+lv[i]+'</text>';
+    });
+  }
+  s += '<path d="'+SOLE+'" fill="none" stroke="#172033" stroke-width="9"/>';
+  return s;
+}
+function sum(a){return a.reduce(function(x,y){return x+y},0)}
+function drawSole(){
+  var t = $('sole');
+  t.innerHTML = soleSVG(levels,false);
+  t.setAttribute('aria-label','밑창 마모 합계 '+sum(levels)+'단계');
+}
+
+/* ---------- 유틸 ---------- */
+function shuffle(a){
+  a = a.slice();
+  for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}
+  return a;
+}
+function show(sec){
+  [el.intro,el.quiz,el.result].forEach(function(s){s.hidden = (s!==sec)});
+  window.scrollTo(0,0);
+}
+function progress(){
+  var done = retryMode ? pos : pos;
+  var n = retryMode ? order.length : TOTAL;
+  el.bar.style.width = (done/n*100)+'%';
+  el.km.textContent = done+' / '+n+' km';
+  el.track.setAttribute('aria-valuemax',n);
+  el.track.setAttribute('aria-valuenow',done);
+}
+var LET = ['A','B','C','D'];
+
+/* ---------- 진행 ---------- */
+function startRun(indices, retry){
+  order = indices; pos = 0; retryMode = retry; results = [];
+  if(!retry){ levels=[0,0,0,0,0]; wrongCount=0; wrongSet=[]; }
+  drawSole(); show(el.quiz); render();
+}
+
+function render(){
+  locked = false;
+  var qi = order[pos], q = Q[qi];
+  progress();
+  el.qno.textContent = (retryMode ? '복습 ' : '') + (pos+1) + ' km';
+  el.qtag.textContent = q.tag;
+  el.qtext.innerHTML = q.q;
+  el.exp.hidden = true; el.exp.innerHTML = '';
+  el.nextRow.hidden = true;
+  el.next.textContent = (pos === order.length-1) ? '결과 보기' : '다음 km';
+  el.qbody.innerHTML = '';
+
+  if(q.type === 'mc' || q.type === 'ox'){
+    var wrap = document.createElement('div'); wrap.className = 'opts';
+    var list;
+    if(q.type === 'ox'){
+      list = [{t:'O 맞습니다',ok:q.ans===true,ox:true},{t:'X 틀립니다',ok:q.ans===false,ox:true}];
+    } else { list = shuffle(q.opts); }
+    list.forEach(function(o,i){
+      var b = document.createElement('button'); b.type='button';
+      b.className = 'opt' + (o.ox?' ox':'');
+      b.innerHTML = (o.ox?'':'<span class="l">'+LET[i]+'</span>') + '<span>'+o.t+'</span><span class="mark"></span>';
+      b._ok = o.ok;
+      b.addEventListener('click', function(){ answerMC(b, wrap, q); });
+      wrap.appendChild(b);
+    });
+    el.qbody.appendChild(wrap);
+  } else {
+    var m = document.createElement('div'); m.className = 'match';
+    q.rows.forEach(function(r,i){
+      var l = document.createElement('label');
+      var opts = '<option value="">선택하세요</option>' + shuffle(q.choices).map(function(c){return '<option value="'+c.k+'">'+c.t+'</option>'}).join('');
+      l.innerHTML = '<b>'+r.label+'</b><select data-i="'+i+'">'+opts+'</select><span class="st" aria-live="polite"></span>';
+      m.appendChild(l);
+    });
+    el.qbody.appendChild(m);
+    var go = document.createElement('button'); go.type='button'; go.className='btn'; go.textContent='채점하기'; go.id='grade';
+    go.addEventListener('click', function(){ answerMatch(m, q, go); });
+    el.qbody.appendChild(go);
+  }
+  var first = el.qbody.querySelector('button, select'); if(first && pos>0){ el.qtext.setAttribute('tabindex','-1'); el.qtext.focus(); }
+}
+
+function finishQ(qi, ok, q){
+  results.push({i:qi, ok:ok});
+  if(!ok && !retryMode){
+    wrongSet.push(qi);
+    var z = wrongCount % 5; levels[z] = Math.min(4, levels[z]+1); wrongCount++;
+    drawSole();
+  }
+  var bad = !ok;
+  el.exp.className = 'exp' + (bad?' bad':'');
+  el.exp.innerHTML = '<div class="bar">'+(ok?'✓ 정답입니다. 1 km 완주':'✕ 아쉽습니다.'+(retryMode?'':' 밑창이 한 단계 닳았습니다'))+'</div><div class="body"><p style="margin:0">'+q.why+'</p><p class="ev">'+q.ev+'</p></div>';
+  el.exp.hidden = false;
+  el.nextRow.hidden = false;
+  el.next.focus();
+  // 진행도는 풀이 후 갱신
+  var n = retryMode ? order.length : TOTAL;
+  el.bar.style.width = ((pos+1)/n*100)+'%';
+  el.km.textContent = (pos+1)+' / '+n+' km';
+}
+
+function answerMC(btn, wrap, q){
+  if(locked) return; locked = true;
+  var all = wrap.querySelectorAll('.opt');
+  var chosenOk = !!btn._ok;
+  all.forEach(function(b){
+    b.disabled = true;
+    var mk = b.querySelector('.mark');
+    if(b._ok){ b.classList.add('right'); mk.textContent = '정답'; }
+    else if(b === btn){ b.classList.add('wrong'); mk.textContent = '내 선택'; }
+  });
+  finishQ(order[pos], chosenOk, q);
+}
+
+function answerMatch(m, q, go){
+  if(locked) return;
+  var sels = m.querySelectorAll('select'), empty = false;
+  sels.forEach(function(s){ if(!s.value) empty = true; });
+  if(empty){ var f = m.querySelector('select[data-i]'); sels.forEach(function(s){ if(!s.value && !empty){} });
+    for(var i=0;i<sels.length;i++){ if(!sels[i].value){ sels[i].focus(); break; } }
+    go.textContent = '모두 고른 뒤 채점하세요'; setTimeout(function(){go.textContent='채점하기'},1800); return; }
+  locked = true;
+  var allOk = true;
+  sels.forEach(function(s){
+    var r = q.rows[+s.dataset.i], ok = (s.value === r.a);
+    if(!ok) allOk = false;
+    s.disabled = true;
+    var st = s.parentNode.querySelector('.st');
+    if(ok){ st.textContent = '✓ 맞았습니다'; }
+    else {
+      var right = q.choices.filter(function(c){return c.k===r.a})[0].t;
+      st.textContent = '✕ 정답: ' + right;
+    }
+  });
+  go.disabled = true;
+  finishQ(order[pos], allOk, q);
+}
+
+el.next.addEventListener('click', function(){
+  if(pos < order.length-1){ pos++; render(); }
+  else { showResult(); }
+});
+
+/* ---------- 결과 ---------- */
+function tier(w){
+  if(w===0) return ['새 신발 · 마모 0단계','모든 문제를 맞혔습니다. 슈즈런 DB의 관계와 모델링 포인트를 거의 빈틈없이 이해하고 있습니다.'];
+  if(w<=2)  return ['잘 길들인 신발','몇 군데만 살짝 닳았습니다. 아래 다시 볼 개념만 확인하면 금방 새 신발이 됩니다.'];
+  if(w<=5)  return ['한 시즌 달린 신발','절반 이상은 탄탄합니다. 닳은 구역(틀린 개념)을 해설과 함께 다시 훑어보면 좋겠습니다.'];
+  return ['교체를 고민할 때','아직 낯선 개념이 많습니다. 해설을 읽고 틀린 문제만 다시 풀면 마모도가 빠르게 줄어듭니다.'];
+}
+
+function showResult(){
+  show(el.result);
+  var tags = $('resTags'); tags.innerHTML = '';
+  if(retryMode){
+    var fixed = results.filter(function(r){return r.ok}).length;
+    $('resMode').textContent = '복습 완료';
+    $('resBig').textContent = fixed + ' / ' + results.length;
+    $('resSole').innerHTML = soleSVG(levels,true);
+    $('resSole').setAttribute('aria-label','밑창 마모 합계 '+sum(levels)+'단계');
+    $('resTitle').textContent = fixed===results.length ? '틀렸던 문제를 모두 바로잡았습니다' : '조금 더 보면 완벽해집니다';
+    $('resDesc').textContent = '복습에서는 밑창이 더 닳지 않습니다. 아래 결과와 해설을 다시 확인해 보세요.';
+  } else {
+    var w = wrongSet.length, t = tier(w);
+    $('resMode').textContent = '10 km 완주';
+    $('resBig').textContent = (TOTAL-w) + ' / ' + TOTAL;
+    $('resSole').innerHTML = soleSVG(levels,true);
+    $('resSole').setAttribute('aria-label','밑창 마모 합계 '+sum(levels)+'단계, 구역별 '+levels.join(', ')+'단계');
+    $('resTitle').textContent = t[0]; $('resDesc').textContent = t[1];
+  }
+  results.forEach(function(r){
+    var q = Q[r.i], d = document.createElement('div');
+    d.innerHTML = '<span class="'+(r.ok?'ok':'no')+'">'+(r.ok?'✓':'✕')+'</span><span><b>'+q.tag+'</b> <span class="muted">· '+(r.ok?'정답':'오답')+'</span></span>';
+    tags.appendChild(d);
+  });
+  var wr = results.filter(function(r){return !r.ok});
+  var rv = $('resReview'); rv.innerHTML = '';
+  $('resReviewWrap').hidden = wr.length===0;
+  wr.forEach(function(r){
+    var q = Q[r.i], d = document.createElement('div'); d.className='it';
+    d.innerHTML = '<h3>'+q.tag+'</h3><p style="margin:0 0 6px">'+q.why+'</p><p class="muted" style="margin:0;font-size:15px">'+q.ev+'</p>';
+    rv.appendChild(d);
+  });
+  var rw = $('retryWrong');
+  rw.hidden = retryMode ? true : wr.length===0;
+}
+
+$('start').addEventListener('click', function(){ startRun(Q.map(function(_,i){return i}), false); });
+$('again').addEventListener('click', function(){ startRun(Q.map(function(_,i){return i}), false); });
+$('retryWrong').addEventListener('click', function(){
+  var ids = results.filter(function(r){return !r.ok}).map(function(r){return r.i});
+  startRun(ids, true);
+});
+drawSole();
+})();
+</script>
+</body>
+</html>
